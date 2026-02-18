@@ -1,6 +1,6 @@
 package table;
 
-public class TableTest {
+public class Main {
 	public static void main(String[] args) {
 		ColumnProperty property1 = new ColumnProperty("Jan");
 		ColumnProperty property2 = new ColumnProperty("Feb");
