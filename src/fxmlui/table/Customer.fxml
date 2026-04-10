@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane maxHeight="1000.0" maxWidth="1200.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fxmlui.table.CustomerController">
+
+    <children>
+        <TableView fx:id="customerTable" layoutX="20.0" layoutY="20.0" onMouseClicked="#onMouseClicked" prefHeight="560.0" prefWidth="1160.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+
+            <columns>
+                <TableColumn fx:id="colCustomerID" prefWidth="100.0" text="Customer ID" />
+                <TableColumn fx:id="colCompanyName" prefWidth="160.0" text="Company Name" />
+                <TableColumn fx:id="colContactName" prefWidth="140.0" text="Contact Name" />
+                <TableColumn fx:id="colContactTitle" prefWidth="140.0" text="Contact Title" />
+                <TableColumn fx:id="colAddress" prefWidth="180.0" text="Address" />
+                <TableColumn fx:id="colCity" prefWidth="100.0" text="City" />
+                <TableColumn fx:id="colRegion" prefWidth="100.0" text="Region" />
+                <TableColumn fx:id="colPostalCode" prefWidth="100.0" text="Postal Code" />
+                <TableColumn fx:id="colCountry" prefWidth="100.0" text="Country" />
+                <TableColumn fx:id="colPhone" prefWidth="120.0" text="Phone" />
+                <TableColumn fx:id="colFax" prefWidth="120.0" text="Fax" />
+            </columns>
+        </TableView>
+    </children>
+</AnchorPane>

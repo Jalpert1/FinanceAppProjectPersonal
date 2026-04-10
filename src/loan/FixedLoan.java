@@ -21,3 +21,5 @@ public class FixedLoan extends Loan {
 		return null;
 	}
 }
+
+//test for commit. New Test. Test 4. Test bajillion.
