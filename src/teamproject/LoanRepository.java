@@ -9,14 +9,13 @@ public class LoanRepository {
 
     public List<Loan> getAll() {
         List<Loan> loans = new ArrayList<>();
-        String sql = "SELECT * FROM LoanFields"; // Table name from your screenshot
+        String sql = "SELECT * FROM LoanFields"; 
 
         try (Connection conn = DatabaseConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
 
             while (rs.next()) {
-                // IMPORTANT: Strings inside rs.get... must match phpMyAdmin columns exactly
                 loans.add(new Loan(
                     rs.getString("LoanID"),            
                     rs.getString("UUID"),              
@@ -40,7 +39,6 @@ public class LoanRepository {
         boolean isNew = loan.getLoanId().equals("NEW");
 
         if (isNew) {
-            // Columns updated to match PascalCase structure
             sql = "INSERT INTO LoanFields (LoanID, UUID, Principal, Interest, Term, " +
                   "AdditionalPayments, StartDate, LoanStatus, LoanType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         } else {
