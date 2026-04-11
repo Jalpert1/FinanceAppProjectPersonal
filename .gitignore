@@ -1,3 +1,6 @@
 bin/
 *.class
-*.enum
+*.enum.classpath
+.project
+.settings/
+.classpath
