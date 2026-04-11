@@ -3,29 +3,26 @@ package teamproject;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class LoanRepository {
 
     public List<Loan> getAll() {
         List<Loan> loans = new ArrayList<>();
-        String sql = "SELECT * FROM LoanFields"; 
-
+        String sql = "SELECT * FROM LoanFields";
         try (Connection conn = DatabaseConnection.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(sql)) {
-
             while (rs.next()) {
                 loans.add(new Loan(
-                    rs.getString("LoanID"),            
-                    rs.getString("UUID"),              
-                    rs.getDouble("Principal"),         
-                    rs.getDouble("Interest"),          
-                    rs.getInt("Term"),                 
+                    rs.getString("LoanID"),
+                    rs.getString("UUID"),
+                    rs.getDouble("Principal"),
+                    rs.getDouble("Interest"),
+                    rs.getInt("Term"),
                     rs.getDouble("AdditionalPayments"),
-                    rs.getDate("StartDate").toLocalDate(), 
-                    rs.getString("LoanStatus"),        
-                    rs.getString("LoanType")           
+                    rs.getDate("StartDate").toLocalDate(),
+                    rs.getString("LoanStatus"),
+                    rs.getString("LoanType")
                 ));
             }
         } catch (SQLException e) {
@@ -36,21 +33,16 @@ public class LoanRepository {
 
     public void save(Loan loan) {
         String sql;
-        boolean isNew = loan.getLoanId().equals("NEW");
-
+        boolean isNew = loan.getLoanId() == null || loan.getLoanId().equals("NEW");
         if (isNew) {
-            sql = "INSERT INTO LoanFields (LoanID, UUID, Principal, Interest, Term, " +
-                  "AdditionalPayments, StartDate, LoanStatus, LoanType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            sql = "INSERT INTO LoanFields (LoanID, UUID, Principal, Interest, Term, AdditionalPayments, StartDate, LoanStatus, LoanType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         } else {
-            sql = "UPDATE LoanFields SET UUID=?, Principal=?, Interest=?, Term=?, " +
-                  "AdditionalPayments=?, StartDate=?, LoanStatus=?, LoanType=? WHERE LoanID=?";
+            sql = "UPDATE LoanFields SET UUID=?, Principal=?, Interest=?, Term=?, AdditionalPayments=?, StartDate=?, LoanStatus=?, LoanType=? WHERE LoanID=?";
         }
-
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-
             if (isNew) {
-                String genId = "LN-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
+                String genId = "LN-" + java.util.UUID.randomUUID().toString().substring(0, 8).toUpperCase();
                 pstmt.setString(1, genId);
                 pstmt.setString(2, loan.getUuid());
                 pstmt.setDouble(3, loan.getPrincipal());

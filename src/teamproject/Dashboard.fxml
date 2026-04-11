@@ -9,26 +9,21 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="600.0" prefWidth="900.0" spacing="20.0"
-	xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-	fx:controller="teamproject.LoanController">
+<VBox prefHeight="600.0" prefWidth="900.0" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.LoanController">
 	<children>
 		<HBox alignment="CENTER_LEFT" spacing="20.0">
 			<children>
-				<Label text="Loan Portfolio Dashboard">
+				<Button mnemonicParsing="false" onAction="#handleBack" style="-fx-background-color: #2ecc71; -fx-font-weight: Bold;" text="&lt;- Back" textFill="WHITE" />
+				<Label prefHeight="35.0" prefWidth="297.0" text="Loan Portfolio Dashboard">
 					<font>
 						<Font name="System Bold" size="24.0" />
 					</font>
 				</Label>
-                <Button mnemonicParsing="false" onAction="#handleManageLoan"
-					style="-fx-background-color: #2ecc71; -fx-font-weight: bold;" text="Manage Loans"
-					textFill="WHITE" />
 			</children>
 		</HBox>
 		<HBox spacing="15.0">
 			<children>
-				<VBox alignment="CENTER" prefWidth="180.0"
-					style="-fx-background-color: #f4f4f4; -fx-border-color: #ccc;">
+				<VBox alignment="CENTER" prefWidth="180.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #ccc;">
 					<children>
 						<Label text="Total Monthly PMT" textFill="#666666" />
 						<Label fx:id="lblTotalMonthly" text="\$0.00">
@@ -41,8 +36,7 @@
 						<Insets bottom="10.0" top="10.0" />
 					</padding>
 				</VBox>
-				<VBox alignment="CENTER" prefWidth="180.0"
-					style="-fx-background-color: #f4f4f4; -fx-border-color: #ccc;">
+				<VBox alignment="CENTER" prefWidth="180.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #ccc;">
 					<children>
 						<Label text="Total Principal" textFill="#666666" />
 						<Label fx:id="lblTotalPrincipal" text="\$0.00">
@@ -55,8 +49,7 @@
 						<Insets bottom="10.0" top="10.0" />
 					</padding>
 				</VBox>
-				<VBox alignment="CENTER" prefWidth="180.0"
-					style="-fx-background-color: #f4f4f4; -fx-border-color: #ccc;">
+				<VBox alignment="CENTER" prefWidth="180.0" style="-fx-background-color: #f4f4f4; -fx-border-color: #ccc;">
 					<children>
 						<Label text="Total Interest Cost" textFill="#666666" />
 						<Label fx:id="lblTotalInterest" text="\$0.00">
@@ -69,17 +62,17 @@
 						<Insets bottom="10.0" top="10.0" />
 					</padding>
 				</VBox>
+				<Button mnemonicParsing="false" onAction="#handleManageLoan" prefHeight="66.0" prefWidth="150.0" style="-fx-background-color: #2ecc71; -fx-font-weight: bold;" text="Manage Loans" textFill="WHITE" />
 			</children>
 		</HBox>
-		<TableView fx:id="loanTable" prefHeight="200.0"
-			prefWidth="200.0" VBox.vgrow="ALWAYS">
+		<TableView fx:id="loanTable" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
 			<columns>
 				<TableColumn fx:id="colLoanId" prefWidth="100.0" text="Loan ID" />
 				<TableColumn fx:id="colUuid" prefWidth="250.0" text="User UUID" />
 				<TableColumn fx:id="colPrincipal" prefWidth="100.0" text="Principal" />
 				<TableColumn fx:id="colInterest" prefWidth="80.0" text="Interest" />
-				<TableColumn fx:id="colMonthlyPmt" prefWidth="120.0" text="Monthly Pmt" />
-				<TableColumn fx:id="colLoanType" text="Type" prefWidth="100" />
+				<TableColumn fx:id="colLoanStatus" prefWidth="100.0" text="Status" />
+				<TableColumn fx:id="colLoanType" prefWidth="100.0" text="Type" />
 			</columns>
 		</TableView>
 	</children>

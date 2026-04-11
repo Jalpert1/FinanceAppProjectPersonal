@@ -1,79 +1,125 @@
 package teamproject;
 
+import javafx.collections.FXCollections;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import java.io.IOException;
 import java.time.LocalDate;
+import java.util.Optional;
 
 public class LoanEditorController {
 
-    @FXML private TextField txtUuid, txtPrincipal, txtInterest, txtTerm, txtExtra;
-    @FXML private DatePicker dateStart;
-    @FXML private ComboBox<String> comboStatus, comboType;
     @FXML private Label lblHeader;
-    
-    private Loan currentLoan;
-    private final LoanRepository repo = new LoanRepository();
+    @FXML private TextField txtUuid;
+    @FXML private TextField txtPrincipal;
+    @FXML private TextField txtInterest;
+    @FXML private TextField txtTerm;
+    @FXML private TextField txtExtra; 
+    @FXML private DatePicker dateStart;
+    @FXML private ComboBox<String> comboStatus;
+    @FXML private ComboBox<String> comboType;
+    @FXML private Button btnDelete;
+
+    private String currentLoanId = "NEW"; 
+    private final LoanRepository repository = new LoanRepository();
 
     @FXML
     public void initialize() {
-        comboStatus.getItems().addAll("Active", "Inactive", "Prospective");
-        comboType.getItems().addAll("Fixed", "Variable", "CreditCard");
-        
-        // Percent mask listener
-        txtInterest.focusedProperty().addListener((obs, old, focused) -> {
-            if (!focused) {
-                if (!txtInterest.getText().isEmpty()) 
-                    txtInterest.setText(String.format("%.2f%%", parse(txtInterest.getText())));
-            } else {
-                txtInterest.setText(txtInterest.getText().replace("%", ""));
-            }
-        });
+        if (comboStatus != null) {
+            comboStatus.setItems(FXCollections.observableArrayList("Active", "Paid Off", "Delinquent"));
+        }
+        if (comboType != null) {
+            comboType.setItems(FXCollections.observableArrayList("Fixed", "Variable", "Credit Card"));
+        }
+        updateDeleteButton();
     }
 
-    public void setLoan(Loan loan) {
-        this.currentLoan = loan;
-        if (loan != null) {
-            lblHeader.setText("Editing Loan: " + loan.getLoanId());
-            txtUuid.setText(loan.getUuid());
-            txtPrincipal.setText(String.valueOf(loan.getPrincipal()));
-            txtInterest.setText(String.format("%.2f%%", loan.getInterest()));
-            txtTerm.setText(String.valueOf(loan.getTerm()));
-            txtExtra.setText(String.valueOf(loan.getAdditionalPayments()));
-            dateStart.setValue(loan.getStartDate());
-            comboStatus.setValue(loan.getLoanStatus());
-            comboType.setValue(loan.getLoanType());
-        } else {
-            lblHeader.setText("New Loan Entry");
-            dateStart.setValue(LocalDate.now());
+    public void setLoanData(Loan loan) {
+        if (loan == null) return;
+        this.currentLoanId = loan.getLoanId();
+        
+        if (lblHeader != null) {
+            lblHeader.setText("Edit Loan");
+        }
+        
+        txtUuid.setText(loan.getUuid());
+        txtPrincipal.setText(String.valueOf(loan.getPrincipal()));
+        txtInterest.setText(String.valueOf(loan.getInterest()));
+        txtTerm.setText(String.valueOf(loan.getTerm()));
+        txtExtra.setText(String.valueOf(loan.getAdditionalPayments()));
+        dateStart.setValue(loan.getStartDate());
+        comboStatus.setValue(loan.getLoanStatus());
+        comboType.setValue(loan.getLoanType());
+        
+        updateDeleteButton();
+    }
+
+    private void updateDeleteButton() {
+        if (btnDelete != null) {
+            if (currentLoanId.equals("NEW")) {
+                btnDelete.setVisible(false);
+                btnDelete.setManaged(false);
+                if (lblHeader != null) lblHeader.setText("Add New Loan");
+            } else {
+                btnDelete.setVisible(true);
+                btnDelete.setManaged(true);
+            }
         }
     }
 
     @FXML
-    private void handleSave() {
+    private void handleDelete(ActionEvent event) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirm Deletion");
+        alert.setHeaderText("Delete Loan Entry");
+        alert.setContentText("Are you sure you want to delete this record?");
+
+        Optional<ButtonType> result = alert.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            repository.delete(currentLoanId);
+            goBack(event);
+        }
+    }
+
+    @FXML
+    private void handleSave(ActionEvent event) {
         try {
-            Loan loan = new Loan(
-                currentLoan == null ? "NEW" : currentLoan.getLoanId(),
-                txtUuid.getText().trim(),
-                parse(txtPrincipal.getText()),
-                parse(txtInterest.getText()),
-                (int) parse(txtTerm.getText()),
-                parse(txtExtra.getText()),
+            Loan updatedLoan = new Loan(
+                currentLoanId,
+                txtUuid.getText(),
+                Double.parseDouble(txtPrincipal.getText()),
+                Double.parseDouble(txtInterest.getText()),
+                Integer.parseInt(txtTerm.getText()),
+                txtExtra.getText().isEmpty() ? 0 : Double.parseDouble(txtExtra.getText()),
                 dateStart.getValue(),
                 comboStatus.getValue(),
                 comboType.getValue()
             );
-            repo.save(loan);
-            ((Stage) txtUuid.getScene().getWindow()).close();
+            repository.save(updatedLoan);
+            goBack(event);
         } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Invalid input. Check numeric fields.").show();
+            e.printStackTrace();
         }
     }
 
-    private double parse(String val) {
-        if (val == null || val.isBlank()) return 0;
-        return Double.parseDouble(val.replaceAll("[^\\d.]", ""));
+    @FXML
+    private void handleCancel(ActionEvent event) {
+        goBack(event);
     }
 
-    @FXML private void handleCancel() { ((Stage) txtUuid.getScene().getWindow()).close(); }
+    private void goBack(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("Dashboard.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 }

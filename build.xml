@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="cis-244-team-1-project" default="run" basedir=".">
+    <property name="javafx.lib.dir" value="C:\eclipse\openjfx-17.0.18_windows-x64_bin-sdk\javafx-sdk-17.0.18\lib"/>
+    
+    <property name="src.dir" value="src"/>
+    <property name="bin.dir" value="bin"/>
+
+    <path id="project.classpath">
+        <pathelement location="${bin.dir}"/>
+        <fileset dir="${javafx.lib.dir}">
+            <include name="*.jar"/>
+        </fileset>
+    </path>
+
+    <target name="clean">
+        <delete dir="${bin.dir}"/>
+        <mkdir dir="${bin.dir}"/>
+    </target>
+
+    <target name="compile" depends="clean">
+        <javac srcdir="${src.dir}" destdir="${bin.dir}" includeantruntime="false">
+            <classpath refid="project.classpath"/>
+        </javac>
+        <copy todir="${bin.dir}">
+            <fileset dir="${src.dir}">
+                <exclude name="**/*.java"/>
+            </fileset>
+        </copy>
+    </target>
+
+    <target name="run" depends="compile">
+        <java classname="teamproject.Main" fork="true">
+            <classpath refid="project.classpath"/>
+            <jvmarg value="--module-path"/>
+            <jvmarg value="${javafx.lib.dir}"/>
+            <jvmarg value="--add-modules"/>
+            <jvmarg value="javafx.controls,javafx.fxml"/>
+        </java>
+    </target>
+</project>
