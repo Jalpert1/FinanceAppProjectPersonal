@@ -1,79 +1,91 @@
 package teamproject;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
+import java.io.IOException;
 import java.time.LocalDate;
 
 public class LoanEditorController {
 
-    @FXML private TextField txtUuid, txtPrincipal, txtInterest, txtTerm, txtExtra;
-    @FXML private DatePicker dateStart;
-    @FXML private ComboBox<String> comboStatus, comboType;
-    @FXML private Label lblHeader;
-    
-    private Loan currentLoan;
-    private final LoanRepository repo = new LoanRepository();
+    @FXML private TextField txtUUID;
+    @FXML private TextField txtPrincipal;
+    @FXML private TextField txtInterest;
+    @FXML private TextField txtTerm;
+    @FXML private TextField txtAdditionalPayments;
+    @FXML private DatePicker dpStartDate;
+    @FXML private ComboBox<String> cbLoanStatus;
+    @FXML private ComboBox<String> cbLoanType;
 
-    @FXML
-    public void initialize() {
-        comboStatus.getItems().addAll("Active", "Inactive", "Prospective");
-        comboType.getItems().addAll("Fixed", "Variable", "CreditCard");
+    private String currentLoanId = "NEW"; 
+    private final LoanRepository repository = new LoanRepository();
+
+    public void setLoanData(Loan loan) {
+        if (loan == null) return;
+        this.currentLoanId = loan.getLoanId();
         
-        // Percent mask listener
-        txtInterest.focusedProperty().addListener((obs, old, focused) -> {
-            if (!focused) {
-                if (!txtInterest.getText().isEmpty()) 
-                    txtInterest.setText(String.format("%.2f%%", parse(txtInterest.getText())));
-            } else {
-                txtInterest.setText(txtInterest.getText().replace("%", ""));
-            }
-        });
+        if (txtUUID != null) txtUUID.setText(loan.getUuid());
+        if (txtPrincipal != null) txtPrincipal.setText(String.valueOf(loan.getPrincipal()));
+        if (txtInterest != null) txtInterest.setText(String.valueOf(loan.getInterest()));
+        if (txtTerm != null) txtTerm.setText(String.valueOf(loan.getTerm()));
+        if (txtAdditionalPayments != null) txtAdditionalPayments.setText(String.valueOf(loan.getAdditionalPayments()));
+        if (dpStartDate != null) dpStartDate.setValue(loan.getStartDate());
+        if (cbLoanStatus != null) cbLoanStatus.setValue(loan.getLoanStatus());
+        if (cbLoanType != null) cbLoanType.setValue(loan.getLoanType());
     }
 
-    public void setLoan(Loan loan) {
-        this.currentLoan = loan;
-        if (loan != null) {
-            lblHeader.setText("Editing Loan: " + loan.getLoanId());
-            txtUuid.setText(loan.getUuid());
-            txtPrincipal.setText(String.valueOf(loan.getPrincipal()));
-            txtInterest.setText(String.format("%.2f%%", loan.getInterest()));
-            txtTerm.setText(String.valueOf(loan.getTerm()));
-            txtExtra.setText(String.valueOf(loan.getAdditionalPayments()));
-            dateStart.setValue(loan.getStartDate());
-            comboStatus.setValue(loan.getLoanStatus());
-            comboType.setValue(loan.getLoanType());
-        } else {
-            lblHeader.setText("New Loan Entry");
-            dateStart.setValue(LocalDate.now());
+    @FXML
+    private void handleSave(ActionEvent event) {
+        try {
+            double principal = parseDoubleSafe(txtPrincipal);
+            double interest = parseDoubleSafe(txtInterest);
+            int term = parseIntSafe(txtTerm);
+            double addPayments = parseDoubleSafe(txtAdditionalPayments);
+            LocalDate start = (dpStartDate != null && dpStartDate.getValue() != null) ? dpStartDate.getValue() : LocalDate.now();
+            
+            String uuid = (txtUUID != null) ? txtUUID.getText() : "";
+            String status = (cbLoanStatus != null) ? cbLoanStatus.getValue() : "Active";
+            String type = (cbLoanType != null) ? cbLoanType.getValue() : "Fixed";
+
+            Loan updatedLoan = new Loan(currentLoanId, uuid, principal, interest, term, addPayments, start, status, type);
+            repository.save(updatedLoan);
+            
+            goBack(event);
+        } catch (Exception e) {
+            goBack(event); 
         }
     }
 
     @FXML
-    private void handleSave() {
+    private void handleCancel(ActionEvent event) {
+        goBack(event);
+    }
+
+    private void goBack(ActionEvent event) {
         try {
-            Loan loan = new Loan(
-                currentLoan == null ? "NEW" : currentLoan.getLoanId(),
-                txtUuid.getText().trim(),
-                parse(txtPrincipal.getText()),
-                parse(txtInterest.getText()),
-                (int) parse(txtTerm.getText()),
-                parse(txtExtra.getText()),
-                dateStart.getValue(),
-                comboStatus.getValue(),
-                comboType.getValue()
-            );
-            repo.save(loan);
-            ((Stage) txtUuid.getScene().getWindow()).close();
-        } catch (Exception e) {
-            new Alert(Alert.AlertType.ERROR, "Invalid input. Check numeric fields.").show();
+            Parent root = FXMLLoader.load(getClass().getResource("Dashboard.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 
-    private double parse(String val) {
-        if (val == null || val.isBlank()) return 0;
-        return Double.parseDouble(val.replaceAll("[^\\d.]", ""));
+    private double parseDoubleSafe(TextField field) {
+        try {
+            return (field != null && !field.getText().isEmpty()) ? Double.parseDouble(field.getText()) : 0.0;
+        } catch (NumberFormatException e) { return 0.0; }
     }
 
-    @FXML private void handleCancel() { ((Stage) txtUuid.getScene().getWindow()).close(); }
+    private int parseIntSafe(TextField field) {
+        try {
+            return (field != null && !field.getText().isEmpty()) ? Integer.parseInt(field.getText()) : 0;
+        } catch (NumberFormatException e) { return 0; }
+    }
 }

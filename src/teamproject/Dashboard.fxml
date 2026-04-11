@@ -15,12 +15,13 @@
 	<children>
 		<HBox alignment="CENTER_LEFT" spacing="20.0">
 			<children>
+				<Button mnemonicParsing="false" onAction="#handleBack" text="← Back" />
 				<Label text="Loan Portfolio Dashboard">
 					<font>
 						<Font name="System Bold" size="24.0" />
 					</font>
 				</Label>
-                <Button mnemonicParsing="false" onAction="#handleManageLoan"
+				<Button mnemonicParsing="false" onAction="#handleManageLoan"
 					style="-fx-background-color: #2ecc71; -fx-font-weight: bold;" text="Manage Loans"
 					textFill="WHITE" />
 			</children>
@@ -71,15 +72,14 @@
 				</VBox>
 			</children>
 		</HBox>
-		<TableView fx:id="loanTable" prefHeight="200.0"
-			prefWidth="200.0" VBox.vgrow="ALWAYS">
+		<TableView fx:id="loanTable" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
 			<columns>
 				<TableColumn fx:id="colLoanId" prefWidth="100.0" text="Loan ID" />
 				<TableColumn fx:id="colUuid" prefWidth="250.0" text="User UUID" />
 				<TableColumn fx:id="colPrincipal" prefWidth="100.0" text="Principal" />
 				<TableColumn fx:id="colInterest" prefWidth="80.0" text="Interest" />
-				<TableColumn fx:id="colMonthlyPmt" prefWidth="120.0" text="Monthly Pmt" />
-				<TableColumn fx:id="colLoanType" text="Type" prefWidth="100" />
+				<TableColumn fx:id="colLoanStatus" prefWidth="100.0" text="Status" />
+				<TableColumn fx:id="colLoanType" prefWidth="100.0" text="Type" />
 			</columns>
 		</TableView>
 	</children>
