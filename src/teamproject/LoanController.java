@@ -1,24 +1,34 @@
 package teamproject;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
-import javafx.collections.FXCollections;
-import java.util.*;
+import java.io.IOException;
+import java.util.List;
 
 public class LoanController {
 
     @FXML private TableView<Loan> loanTable;
-    @FXML private TableColumn<Loan, String> colLoanId, colUuid;
-    @FXML private TableColumn<Loan, Double> colPrincipal, colInterest, colMonthlyPmt;
+    @FXML private TableColumn<Loan, String> colLoanId;
+    @FXML private TableColumn<Loan, String> colUuid;
+    @FXML private TableColumn<Loan, Double> colPrincipal;
+    @FXML private TableColumn<Loan, Double> colInterest;
     @FXML private TableColumn<Loan, String> colLoanType;
-    @FXML private Label lblTotalMonthly, lblTotalPrincipal, lblTotalInterest;
+    @FXML private TableColumn<Loan, String> colLoanStatus;
 
-    private final LoanRepository repo = new LoanRepository();
+    @FXML private Label lblTotalMonthly;
+    @FXML private Label lblTotalPrincipal;
+    @FXML private Label lblTotalInterest;
+
+    private final LoanRepository repository = new LoanRepository();
 
     @FXML
     public void initialize() {
@@ -26,80 +36,56 @@ public class LoanController {
         colUuid.setCellValueFactory(new PropertyValueFactory<>("uuid"));
         colPrincipal.setCellValueFactory(new PropertyValueFactory<>("principal"));
         colInterest.setCellValueFactory(new PropertyValueFactory<>("interest"));
-        colMonthlyPmt.setCellValueFactory(new PropertyValueFactory<>("monthlyPayment"));
         colLoanType.setCellValueFactory(new PropertyValueFactory<>("loanType"));
-        
+        colLoanStatus.setCellValueFactory(new PropertyValueFactory<>("loanStatus"));
         refreshData();
     }
 
     private void refreshData() {
-        List<Loan> data = repo.getAll();
-        loanTable.setItems(FXCollections.observableArrayList(data));
-        
-        double totalP = 0, totalM = 0, totalI = 0;
-        for (Loan l : data) {
-            totalP += l.getPrincipal();
-            totalM += l.getTotalMonthlyOutflow();
-            totalI += l.getTotalInterestCost();
+        List<Loan> loans = repository.getAll();
+        loanTable.getItems().setAll(loans);
+        updateStatistics(loans);
+    }
+
+    private void updateStatistics(List<Loan> loans) {
+        double monthly = 0;
+        double principal = 0;
+        double interest = 0;
+        for (Loan loan : loans) {
+            monthly += loan.getTotalMonthlyOutflow();
+            principal += loan.getPrincipal();
+            interest += loan.getTotalInterestCost();
         }
-        
-        lblTotalPrincipal.setText(String.format("$%.2f", totalP));
-        lblTotalMonthly.setText(String.format("$%.2f", totalM));
-        lblTotalInterest.setText(String.format("$%.2f", totalI));
+        if (lblTotalMonthly != null) lblTotalMonthly.setText(String.format("$%.2f", monthly));
+        if (lblTotalPrincipal != null) lblTotalPrincipal.setText(String.format("$%.2f", principal));
+        if (lblTotalInterest != null) lblTotalInterest.setText(String.format("$%.2f", interest));
     }
 
     @FXML
-    private void handleManageLoan() {
-        Loan selected = loanTable.getSelectionModel().getSelectedItem();
-        List<String> choices = Arrays.asList("Add New Loan", "Edit Selected", "Delete Selected");
-        
-        ChoiceDialog<String> dialog = new ChoiceDialog<>("Add New Loan", choices);
-        dialog.setTitle("Loan Management");
-        dialog.setHeaderText("Action Menu");
-        dialog.setContentText("Select an action:");
-
-        dialog.showAndWait().ifPresent(choice -> {
-            switch (choice) {
-                case "Add New Loan" -> openEditor(null);
-                case "Edit Selected" -> {
-                    if (selected != null) openEditor(selected);
-                    else showWarning("Please select a loan to edit.");
-                }
-                case "Delete Selected" -> {
-                    if (selected != null) confirmDelete(selected);
-                    else showWarning("Please select a loan to delete.");
-                }
-            }
-        });
-    }
-
-    private void openEditor(Loan loan) {
+    private void handleManageLoan(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("LoanEditor.fxml"));
-            Stage stage = new Stage();
-            stage.setScene(new Scene(loader.load()));
-            stage.initModality(Modality.APPLICATION_MODAL);
-            
-            LoanEditorController controller = loader.getController();
-            controller.setLoan(loan);
-            
-            stage.showAndWait();
-            refreshData(); 
-        } catch (Exception e) { e.printStackTrace(); }
-    }
-
-    private void confirmDelete(Loan loan) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, 
-            "Delete Loan " + loan.getLoanId() + "?", ButtonType.YES, ButtonType.NO);
-        alert.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.YES) {
-                repo.delete(loan.getLoanId());
-                refreshData();
+            Parent root = loader.load();
+            Loan selected = loanTable.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                LoanEditorController editor = loader.getController();
+                editor.setLoanData(selected);
             }
-        });
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    private void showWarning(String msg) {
-        new Alert(Alert.AlertType.WARNING, msg).show();
+    @FXML
+    private void handleBack(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("LandingPage.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

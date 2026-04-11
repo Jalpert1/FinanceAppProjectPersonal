@@ -10,18 +10,33 @@ public class Main extends Application {
     @Override
     public void start(Stage primaryStage) {
         try {
+        	
+        	
+        	
         	Parent root = FXMLLoader.load(getClass().getResource("LandingPage.fxml"));
-            Scene scene = new Scene(root);
-            
+        	
+        	
+        	
+            Scene scene = new Scene(root);       
             primaryStage.setTitle("Team Project - Loan Calculator");
             primaryStage.setScene(scene);
+            
+         
+            
             primaryStage.show();
+            
+          
+            
         } catch(Exception e) {
+        	
+        	
+        	
             e.printStackTrace();
         }
     }
 
     public static void main(String[] args) {
+    	
         launch(args);
     }
 }
