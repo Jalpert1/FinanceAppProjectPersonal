@@ -6,11 +6,13 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
 import java.io.IOException;
+import java.util.List;
 
 public class LoanController {
 
@@ -22,24 +24,41 @@ public class LoanController {
     @FXML private TableColumn<Loan, String> colLoanType;
     @FXML private TableColumn<Loan, String> colLoanStatus;
 
+    @FXML private Label lblTotalMonthly;
+    @FXML private Label lblTotalPrincipal;
+    @FXML private Label lblTotalInterest;
+
     private final LoanRepository repository = new LoanRepository();
 
     @FXML
     public void initialize() {
-        if (colLoanId != null) colLoanId.setCellValueFactory(new PropertyValueFactory<>("loanId"));
-        if (colUuid != null) colUuid.setCellValueFactory(new PropertyValueFactory<>("uuid"));
-        if (colPrincipal != null) colPrincipal.setCellValueFactory(new PropertyValueFactory<>("principal"));
-        if (colInterest != null) colInterest.setCellValueFactory(new PropertyValueFactory<>("interest"));
-        if (colLoanType != null) colLoanType.setCellValueFactory(new PropertyValueFactory<>("loanType"));
-        if (colLoanStatus != null) colLoanStatus.setCellValueFactory(new PropertyValueFactory<>("loanStatus"));
-        
+        colLoanId.setCellValueFactory(new PropertyValueFactory<>("loanId"));
+        colUuid.setCellValueFactory(new PropertyValueFactory<>("uuid"));
+        colPrincipal.setCellValueFactory(new PropertyValueFactory<>("principal"));
+        colInterest.setCellValueFactory(new PropertyValueFactory<>("interest"));
+        colLoanType.setCellValueFactory(new PropertyValueFactory<>("loanType"));
+        colLoanStatus.setCellValueFactory(new PropertyValueFactory<>("loanStatus"));
         refreshData();
     }
 
     private void refreshData() {
-        if (loanTable != null) {
-            loanTable.getItems().setAll(repository.getAll());
+        List<Loan> loans = repository.getAll();
+        loanTable.getItems().setAll(loans);
+        updateStatistics(loans);
+    }
+
+    private void updateStatistics(List<Loan> loans) {
+        double monthly = 0;
+        double principal = 0;
+        double interest = 0;
+        for (Loan loan : loans) {
+            monthly += loan.getTotalMonthlyOutflow();
+            principal += loan.getPrincipal();
+            interest += loan.getTotalInterestCost();
         }
+        if (lblTotalMonthly != null) lblTotalMonthly.setText(String.format("$%.2f", monthly));
+        if (lblTotalPrincipal != null) lblTotalPrincipal.setText(String.format("$%.2f", principal));
+        if (lblTotalInterest != null) lblTotalInterest.setText(String.format("$%.2f", interest));
     }
 
     @FXML
@@ -47,16 +66,13 @@ public class LoanController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("LoanEditor.fxml"));
             Parent root = loader.load();
-            
-            Loan selectedLoan = loanTable.getSelectionModel().getSelectedItem();
-            if (selectedLoan != null) {
+            Loan selected = loanTable.getSelectionModel().getSelectedItem();
+            if (selected != null) {
                 LoanEditorController editor = loader.getController();
-                editor.setLoanData(selectedLoan);
+                editor.setLoanData(selected);
             }
-
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -65,11 +81,9 @@ public class LoanController {
     @FXML
     private void handleBack(ActionEvent event) {
         try {
-            // Matches LandingPage.fxml exactly as shown in your files
             Parent root = FXMLLoader.load(getClass().getResource("LandingPage.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }

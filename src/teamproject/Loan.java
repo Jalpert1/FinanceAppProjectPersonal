@@ -9,16 +9,16 @@ public class Loan {
     private LocalDate startDate;
 
     public Loan(String loanId, String uuid, double principal, double interest, int term, 
-                double extra, LocalDate start, String status, String type) {
+                double additionalPayments, LocalDate startDate, String loanStatus, String loanType) {
         this.loanId = loanId;
         this.uuid = uuid;
         this.principal = principal;
         this.interest = interest;
         this.term = term;
-        this.additionalPayments = extra;
-        this.startDate = start;
-        this.loanStatus = status;
-        this.loanType = type;
+        this.additionalPayments = additionalPayments;
+        this.startDate = startDate;
+        this.loanStatus = loanStatus;
+        this.loanType = loanType;
     }
 
     public double getMonthlyPayment() {
@@ -35,7 +35,6 @@ public class Loan {
         return getMonthlyPayment() + additionalPayments;
     }
 
-    // Getters for TableView PropertyValueFactory
     public String getLoanId() { return loanId; }
     public String getUuid() { return uuid; }
     public double getPrincipal() { return principal; }

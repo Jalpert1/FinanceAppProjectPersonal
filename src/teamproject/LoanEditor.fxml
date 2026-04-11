@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox spacing="15.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.LoanEditorController">
+<VBox spacing="15.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.LoanEditorController">
    <children>
       <Label fx:id="lblHeader" text="Loan Details">
          <font>
@@ -57,8 +65,9 @@
       
       <HBox alignment="CENTER_RIGHT" spacing="12.0">
          <children>
+            <Button mnemonicParsing="false" onAction="#handleSave" prefWidth="100.0" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-font-weight: bold;" text="Save Loan" />
+            <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#handleDelete" prefWidth="80.0" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" text="Delete" />
             <Button mnemonicParsing="false" onAction="#handleCancel" prefWidth="80.0" text="Cancel" />
-            <Button mnemonicParsing="false" onAction="#handleSave" prefWidth="100.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" text="Save Loan" />
          </children>
          <VBox.margin>
             <Insets top="15.0" />
