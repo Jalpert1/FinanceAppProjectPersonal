@@ -9,15 +9,14 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
-
+import teamproject.UserSession;
 import java.io.IOException;
-import java.time.LocalDate;
 import java.util.Optional;
 
 public class LoanEditorController {
 
     @FXML private Label lblHeader;
-    @FXML private TextField txtUuid;
+    @FXML private TextField txtLoanName;
     @FXML private TextField txtPrincipal;
     @FXML private TextField txtInterest;
     @FXML private TextField txtTerm;
@@ -44,12 +43,8 @@ public class LoanEditorController {
     public void setLoanData(Loan loan) {
         if (loan == null) return;
         this.currentLoanId = loan.getLoanId();
-        
-        if (lblHeader != null) {
-            lblHeader.setText("Edit Loan");
-        }
-        
-        txtUuid.setText(loan.getUuid());
+        if (lblHeader != null) lblHeader.setText("Edit Loan");
+        txtLoanName.setText(loan.getLoanName());
         txtPrincipal.setText(String.valueOf(loan.getPrincipal()));
         txtInterest.setText(String.valueOf(loan.getInterest()));
         txtTerm.setText(String.valueOf(loan.getTerm()));
@@ -57,7 +52,6 @@ public class LoanEditorController {
         dateStart.setValue(loan.getStartDate());
         comboStatus.setValue(loan.getLoanStatus());
         comboType.setValue(loan.getLoanType());
-        
         updateDeleteButton();
     }
 
@@ -80,7 +74,6 @@ public class LoanEditorController {
         alert.setTitle("Confirm Deletion");
         alert.setHeaderText("Delete Loan Entry");
         alert.setContentText("Are you sure you want to delete this record?");
-
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             repository.delete(currentLoanId);
@@ -90,17 +83,19 @@ public class LoanEditorController {
 
     @FXML
     private void handleSave(ActionEvent event) {
+        String autoUuid = UserSession.getInstance().getCurrentUser().getUuid();
         try {
             Loan updatedLoan = new Loan(
                 currentLoanId,
-                txtUuid.getText(),
+                autoUuid,
                 Double.parseDouble(txtPrincipal.getText()),
                 Double.parseDouble(txtInterest.getText()),
                 Integer.parseInt(txtTerm.getText()),
                 txtExtra.getText().isEmpty() ? 0 : Double.parseDouble(txtExtra.getText()),
                 dateStart.getValue(),
                 comboStatus.getValue(),
-                comboType.getValue()
+                comboType.getValue(),
+                txtLoanName.getText()
             );
             repository.save(updatedLoan);
             goBack(event);

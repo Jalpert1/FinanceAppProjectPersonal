@@ -11,7 +11,6 @@ public class LoanRepository {
     public List<Loan> getAll() {
         List<Loan> loans = new ArrayList<>();
         String currentUuid = UserSession.getInstance().getCurrentUser().getUuid();
-        
         String sql = "SELECT * FROM LoanFields WHERE UUID = ?";
         
         try (Connection conn = DatabaseConnection.getConnection();
@@ -30,7 +29,8 @@ public class LoanRepository {
                         rs.getDouble("AdditionalPayments"),
                         rs.getDate("StartDate").toLocalDate(),
                         rs.getString("LoanStatus"),
-                        rs.getString("LoanType")
+                        rs.getString("LoanType"),
+                        rs.getString("LoanName")
                     ));
                 }
             }
@@ -46,9 +46,9 @@ public class LoanRepository {
         boolean isNew = loan.getLoanId() == null || loan.getLoanId().equals("NEW");
 
         if (isNew) {
-            sql = "INSERT INTO LoanFields (LoanID, UUID, Principal, Interest, Term, AdditionalPayments, StartDate, LoanStatus, LoanType) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            sql = "INSERT INTO LoanFields (LoanID, UUID, Principal, Interest, Term, AdditionalPayments, StartDate, LoanStatus, LoanType, LoanName) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         } else {
-            sql = "UPDATE LoanFields SET UUID=?, Principal=?, Interest=?, Term=?, AdditionalPayments=?, StartDate=?, LoanStatus=?, LoanType=? WHERE LoanID=? AND UUID=?";
+            sql = "UPDATE LoanFields SET UUID=?, Principal=?, Interest=?, Term=?, AdditionalPayments=?, StartDate=?, LoanStatus=?, LoanType=?, LoanName=? WHERE LoanID=? AND UUID=?";
         }
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -65,6 +65,7 @@ public class LoanRepository {
                 pstmt.setDate(7, java.sql.Date.valueOf(loan.getStartDate()));
                 pstmt.setString(8, loan.getLoanStatus());
                 pstmt.setString(9, loan.getLoanType());
+                pstmt.setString(10, loan.getLoanName());
             } else {
                 pstmt.setString(1, currentUuid);
                 pstmt.setDouble(2, loan.getPrincipal());
@@ -74,8 +75,9 @@ public class LoanRepository {
                 pstmt.setDate(6, java.sql.Date.valueOf(loan.getStartDate()));
                 pstmt.setString(7, loan.getLoanStatus());
                 pstmt.setString(8, loan.getLoanType());
-                pstmt.setString(9, loan.getLoanId());
-                pstmt.setString(10, currentUuid);
+                pstmt.setString(9, loan.getLoanName());
+                pstmt.setString(10, loan.getLoanId());
+                pstmt.setString(11, currentUuid);
             }
             pstmt.executeUpdate();
         } catch (SQLException e) {
@@ -86,10 +88,8 @@ public class LoanRepository {
     public void delete(String loanId) {
         String currentUuid = UserSession.getInstance().getCurrentUser().getUuid();
         String sql = "DELETE FROM LoanFields WHERE LoanID = ? AND UUID = ?";
-        
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            
             pstmt.setString(1, loanId);
             pstmt.setString(2, currentUuid);
             pstmt.executeUpdate();
