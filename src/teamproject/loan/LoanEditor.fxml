@@ -37,8 +37,8 @@
           <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Label text="User UUID:" textFill="#555555" />
-            <TextField fx:id="txtUuid" promptText="Enter User Account Number" GridPane.columnIndex="1" />
+            <Label text="Loan Name:" textFill="#555555" />
+            <TextField fx:id="txtLoanName" promptText="e.g. Mortgage" GridPane.columnIndex="1" />
             
             <Label text="Principal Amount:" textFill="#555555" GridPane.rowIndex="1" />
             <TextField fx:id="txtPrincipal" promptText="e.g. 50000" GridPane.columnIndex="1" GridPane.rowIndex="1" />
