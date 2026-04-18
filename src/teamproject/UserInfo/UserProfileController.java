@@ -1,4 +1,4 @@
-package UserInfo;
+package teamproject.UserInfo;
 import java.util.Arrays;
 
 import java.util.UUID;

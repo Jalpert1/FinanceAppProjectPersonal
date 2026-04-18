@@ -1,4 +1,4 @@
-package teamproject;
+package teamproject.loan;
 
 import java.time.LocalDate;
 

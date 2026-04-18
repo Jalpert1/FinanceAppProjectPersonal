@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.UserInfo.UserProfileController">
+    <children>
+        <Label text="User Profile">
+            <font>
+                <Font name="System Bold" size="24.0" />
+            </font>
+        </Label>
+        
+        <GridPane hgap="10.0" vgap="15.0">
+            <columnConstraints>
+                <ColumnConstraints halignment="RIGHT" minWidth="100.0" />
+                <ColumnConstraints halignment="LEFT" minWidth="200.0" />
+            </columnConstraints>
+            <children>
+                <Label text="UUID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <Label fx:id="labUUID" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                
+                <Label text="Username:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Label fx:id="labUsername" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                
+                <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Label fx:id="labPassword" text="********" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                
+                <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Label fx:id="labFirstName" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                
+                <Label text="Last Name:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                <Label fx:id="labLastName" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                
+                <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                <Label fx:id="labEmail" text="N/A" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+            </children>
+        </GridPane>
+
+        <HBox alignment="CENTER" spacing="15.0">
+            <children>
+                <Button fx:id="btEditProfile" mnemonicParsing="勇敢" onAction="#handleEditProfile" text="Edit Profile" />
+                <Button fx:id="btDeleteProfile" mnemonicParsing="false" onAction="#handleDeleteProfile" style="-fx-background-color: #ff4444; -fx-text-fill: white;" text="Delete Profile" />
+            </children>
+        </HBox>
+    </children>
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+</VBox>

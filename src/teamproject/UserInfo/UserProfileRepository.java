@@ -1,8 +1,9 @@
-package UserInfo;
+package teamproject.UserInfo;
 
-import teamproject.DatabaseConnection;  //to connect to Justin's database
 import java.sql.*;
 import java.util.*;
+
+import teamproject.DatabaseConnection;
 
 public class UserProfileRepository {
 

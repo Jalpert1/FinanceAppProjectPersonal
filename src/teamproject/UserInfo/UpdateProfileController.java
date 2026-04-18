@@ -1,7 +1,8 @@
-package UserInfo;
+package teamproject.UserInfo;
 import javafx.fxml.*;
 
 import java.util.*;
+
 import javafx.scene.*;
 import javafx.stage.*;
 import javafx.scene.control.*;
