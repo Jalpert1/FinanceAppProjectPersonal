@@ -9,7 +9,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="UserInfo.UserProfileController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.UserInfo.UserProfileController">
    <children>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#42ff301a" height="400.0" stroke="TRANSPARENT" strokeType="INSIDE" width="600.0" />
       <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#3cff2e26" height="272.0" layoutX="37.0" layoutY="79.0" stroke="BLACK" strokeType="INSIDE" width="527.0" AnchorPane.bottomAnchor="49.0" AnchorPane.topAnchor="79.0" />
