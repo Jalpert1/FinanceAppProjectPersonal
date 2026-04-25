@@ -1,7 +1,6 @@
-package teamproject;
+package teamproject.login;
 
 import java.net.URL;
-
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -9,6 +8,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
+import teamproject.User;
 
 public class RegistrationController {
 	@FXML
@@ -46,19 +46,18 @@ public class RegistrationController {
 	@FXML
 	private void goToLogin() {
 		try {
-
-			URL resource = getClass().getResource("/fxml/login.fxml");
+			URL resource = getClass().getResource("/teamproject/login/Login.fxml");
 
 			if (resource == null) {
-				System.err.println("Resource not found: /fxml/login.fxml");
+				System.err.println("Resource not found: /teamproject/login/Login.fxml");
 				return;
 			}
 
 			Parent root = FXMLLoader.load(resource);
-
 			Stage stage = (Stage) emailField.getScene().getWindow();
 
 			stage.getScene().setRoot(root);
+			stage.sizeToScene();
 			stage.centerOnScreen();
 
 		} catch (Exception e) {

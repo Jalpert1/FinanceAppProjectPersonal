@@ -1,4 +1,4 @@
-package teamproject;
+package teamproject.loan;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -11,6 +11,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -64,7 +65,7 @@ public class LoanController {
     @FXML
     private void handleManageLoan(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("LoanEditor.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/teamproject/loan/LoanEditor.fxml"));
             Parent root = loader.load();
             Loan selected = loanTable.getSelectionModel().getSelectedItem();
             if (selected != null) {
@@ -81,7 +82,7 @@ public class LoanController {
     @FXML
     private void handleBack(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("LandingPage.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/teamproject/Landing/LandingPage.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
         } catch (IOException e) {

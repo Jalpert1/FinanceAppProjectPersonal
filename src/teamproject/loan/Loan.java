@@ -1,15 +1,15 @@
-package teamproject;
+package teamproject.loan;
 
 import java.time.LocalDate;
 
 public class Loan {
-    private String loanId, uuid, loanStatus, loanType;
+    private String loanId, uuid, loanStatus, loanType, loanName;
     private double principal, interest, additionalPayments;
     private int term;
     private LocalDate startDate;
 
     public Loan(String loanId, String uuid, double principal, double interest, int term, 
-                double additionalPayments, LocalDate startDate, String loanStatus, String loanType) {
+                double additionalPayments, LocalDate startDate, String loanStatus, String loanType, String loanName) {
         this.loanId = loanId;
         this.uuid = uuid;
         this.principal = principal;
@@ -19,6 +19,7 @@ public class Loan {
         this.startDate = startDate;
         this.loanStatus = loanStatus;
         this.loanType = loanType;
+        this.loanName = loanName;
     }
 
     public double getMonthlyPayment() {
@@ -44,4 +45,5 @@ public class Loan {
     public LocalDate getStartDate() { return startDate; }
     public String getLoanStatus() { return loanStatus; }
     public String getLoanType() { return loanType; }
+    public String getLoanName() { return loanName; }
 }
