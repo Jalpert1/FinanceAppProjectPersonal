@@ -21,7 +21,9 @@ public class LandingController {
     private void goToUserInfo(ActionEvent event) {
         switchScene(event, "/teamproject/UserInfo/UserProfile.fxml", "User Information");
     }
-    @FXML private void goToAIAnalyzer(ActionEvent event) { System.out.println("AI Analyzer Module..."); }
+    @FXML private void goToAIAnalyzer(ActionEvent event) { 
+    	switchScene(event, "/teamproject/llmPage/LLMPage.fxml", "AI Financial Advisor");
+    }
 
     private void switchScene(ActionEvent event, String fxmlFilePath, String title) {
         try {
