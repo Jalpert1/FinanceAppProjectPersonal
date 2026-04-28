@@ -9,10 +9,17 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 public class LLMAnswerPageController {
 	@FXML private TextArea llmResponseArea;
+	
+	@FXML
+	private void initialize() {
+		String response = LLMSession.getInstance().getPromptManager().getResponse();
+		llmResponseArea.setText(response);
+	}
 	
 	@FXML
 	private void handleBack(ActionEvent event) {
@@ -35,11 +42,19 @@ public class LLMAnswerPageController {
         }
 	}
 	@FXML
-	private void handleReply() {
-		System.out.println("Reply test");
+	private void handleReply(ActionEvent event) {
+		TextField replyField = (TextField) event.getSource();
+		String reply = replyField.getText();
+		replyField.clear();
+		reply(reply);
 	}
 	@FXML
 	private void handleGenericReply() {
-		System.out.println("Generic reply test");
+		String reply = "Please elaborate on general advice";
+		reply(reply);
+	}
+	private void reply(String reply) {
+		String response = LLMSession.getInstance().getPromptManager().reply(reply);
+		llmResponseArea.appendText("\n" + response);
 	}
 }

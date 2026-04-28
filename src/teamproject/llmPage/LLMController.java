@@ -78,7 +78,7 @@ public class LLMController {
 	@FXML
 	private void handleGenericQuery(ActionEvent event) {
 		System.out.println("Handling Generic Query");
-		String question = "Generic Question";
+		String question = "I would like general financial advice";
 		sendPrompt(question, event);
 	}
 	
@@ -95,6 +95,8 @@ public class LLMController {
 	
 	private void sendPrompt(String question, ActionEvent event) {
 		try {
+			errorMessage.setText("Loading...please do not spam requests");
+			errorMessage.setVisible(true);
 			String data = getDataJSON();
 			LLMSession.getInstance().setPromptManager(question, data);
             Parent root = FXMLLoader.load(getClass().getResource("/teamproject/llmPage/LLMAnswerPage.fxml"));
@@ -105,7 +107,9 @@ public class LLMController {
         	errorMessage.setVisible(true);
         	e.printStackTrace();
         } catch (IOException e) {
-            e.printStackTrace();
+        	errorMessage.setText("ERROR: issue connecting to Gemini");
+            errorMessage.setVisible(true);
+        	e.printStackTrace();
         }
 	}
 	
