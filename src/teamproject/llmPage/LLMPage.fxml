@@ -55,6 +55,7 @@
                <children>
                   <VBox layoutX="179.0" layoutY="44.0" prefHeight="112.0" prefWidth="499.0">
                      <children>
+                        <Text fx:id="errorMessage" fill="RED" strokeType="OUTSIDE" strokeWidth="0.0" text="ERROR" />
                         <TextField onAction="#handleQuery" prefHeight="0.0" prefWidth="499.0" />
                         <Button mnemonicParsing="false" onAction="#handleGenericQuery">
                            <graphic>
@@ -74,13 +75,13 @@
                   <VBox prefHeight="200.0" prefWidth="100.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Data Source: Loan" />
-                        <TextArea fx:id="loanTextArea" maxHeight="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" wrapText="true" VBox.vgrow="ALWAYS" />
+                        <TextArea fx:id="loanTextArea" editable="false" maxHeight="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                   <VBox prefHeight="258.0" prefWidth="426.0">
                      <children>
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Data Source: Budget" />
-                        <TextArea fx:id="budgetTextArea" maxHeight="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" wrapText="true" VBox.vgrow="ALWAYS" />
+                        <TextArea fx:id="budgetTextArea" editable="false" maxHeight="1.7976931348623157E308" prefHeight="200.0" prefWidth="200.0" wrapText="true" VBox.vgrow="ALWAYS" />
                      </children>
                   </VBox>
                </items>

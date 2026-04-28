@@ -10,6 +10,7 @@ import javafx.scene.control.SplitPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
+import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import teamproject.loan.Loan;
 import teamproject.loan.LoanRepository;
@@ -17,17 +18,22 @@ import teamproject.loan.LoanRepository;
 import java.io.IOException;
 import java.util.List;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+
 
 public class LLMController {
+	@FXML private Text errorMessage;
 	@FXML private SplitPane dataSourcePane;
 	@FXML private TextArea loanTextArea;
 	@FXML private TextArea budgetTextArea;
-	
-	private final LoanRepository repository = new LoanRepository();
+	private LoanRepository repository;
 	
 	@FXML
 	private void initialize() {
 		dataSourcePane.setVisible(false);
+		errorMessage.setVisible(false);
+		errorMessage.setText("This text is not intended to be seen.");
+		repository = new LoanRepository();
 //should probably handle in try-catch: if error fetching data, then this sets defaults
 		refreshData();
 	}
@@ -37,8 +43,13 @@ public class LLMController {
 	}
 	
 	private void refreshLoanData() {
-		List<Loan> loans = repository.getAll();
-		loanTextArea.setText(loans.toString());
+		try {
+			loanTextArea.setText(getLoanDataJSON());
+		} catch (JsonProcessingException e) {
+			loanTextArea.setText("ERROR LOADING LOAN DATA");
+			errorMessage.setVisible(true);
+			errorMessage.setText("ERROR: could not load loan data");
+		}
 	}
 	
 	private void refreshBudgetData() {
@@ -71,16 +82,28 @@ public class LLMController {
 		sendPrompt(question, event);
 	}
 	
-	private void assemblePrompt(String question) {
-		System.out.println(question);
+	private String getDataJSON() throws JsonProcessingException {
+		String dataJSON;
+		String loanDataJSON = getLoanDataJSON();
+		dataJSON = loanDataJSON;
+		return dataJSON;
+	}
+	
+	private String getLoanDataJSON() throws JsonProcessingException {
+		return new JSONConverter(repository).getJSON();
 	}
 	
 	private void sendPrompt(String question, ActionEvent event) {
-		assemblePrompt(question);
 		try {
+			String data = getDataJSON();
+			LLMSession.getInstance().setPromptManager(question, data);
             Parent root = FXMLLoader.load(getClass().getResource("/teamproject/llmPage/LLMAnswerPage.fxml"));
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
+        } catch(JsonProcessingException e) {
+        	errorMessage.setText("ERROR: could not load loan data");
+        	errorMessage.setVisible(true);
+        	e.printStackTrace();
         } catch (IOException e) {
             e.printStackTrace();
         }
