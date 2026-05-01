@@ -9,11 +9,11 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.UserInfo.UserProfileController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.UserInfo.UserProfileController">
    <children>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#42ff301a" height="400.0" stroke="TRANSPARENT" strokeType="INSIDE" width="600.0" />
-      <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#3cff2e26" height="272.0" layoutX="37.0" layoutY="79.0" stroke="BLACK" strokeType="INSIDE" width="527.0" AnchorPane.bottomAnchor="49.0" AnchorPane.topAnchor="79.0" />
-      <Label layoutX="249.0" layoutY="108.0" prefHeight="19.0" prefWidth="84.0" text="User Profile" textFill="#20790c">
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ebe7e71a" height="400.0" stroke="TRANSPARENT" strokeType="INSIDE" width="600.0" />
+      <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#e1dfdf26" height="272.0" layoutX="37.0" layoutY="79.0" stroke="#b5b5b5" strokeType="INSIDE" width="527.0" AnchorPane.bottomAnchor="49.0" AnchorPane.topAnchor="79.0" />
+      <Label layoutX="249.0" layoutY="108.0" prefHeight="19.0" prefWidth="84.0" text="User Profile">
          <font>
             <Font name="System Bold" size="15.0" />
          </font>
@@ -30,29 +30,29 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Label prefHeight="17.0" prefWidth="42.0" text="UUID" textFill="#20790c">
+            <Label prefHeight="17.0" prefWidth="42.0" text="UUID">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Label text="Username" textFill="#20790c" GridPane.rowIndex="1">
+            <Label text="Username" GridPane.rowIndex="1">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font></Label>
-            <Label text="Password" textFill="#20790c" GridPane.rowIndex="2">
+            <Label text="Password" GridPane.rowIndex="2">
                <font>
                   <Font name="System Bold Italic" size="13.0" />
                </font></Label>
-            <Label fx:id="labUsername" text="Label" textFill="#20790c" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label fx:id="labPassword" text="Label" textFill="#20790c" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <Label fx:id="labUUID" text="Label" textFill="#20790c" GridPane.columnIndex="1" />
+            <Label fx:id="labUsername" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="labPassword" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label fx:id="labUUID" text="Label" GridPane.columnIndex="1" />
          </children>
       </GridPane>
-      <Button fx:id="btEditProfile" layoutX="195.0" layoutY="267.0" mnemonicParsing="false" onAction="#handleEditProfile" style="-fx-background-color: #2e8b57; -fx-text-fill: white;" text="Edit Profile" textFill="#e6ffe6">
+      <Button fx:id="btEditProfile" layoutX="278.0" layoutY="267.0" mnemonicParsing="false" onAction="#handleEditProfile" style="-fx-background-color: #2ECC71; -fx-text-fill: white;" text="Edit Profile" textFill="#e6ffe6">
          <font>
             <Font name="System Bold" size="13.0" />
          </font></Button>
-      <Button fx:id="btDeleteProfile" layoutX="301.0" layoutY="267.0" mnemonicParsing="false" onAction="#handleDeleteProfile" prefHeight="26.0" prefWidth="94.0" style="-fx-background-color: #2e8b57; -fx-text-fill: white;" text="Delete Profile">
+      <Button fx:id="btDeleteProfile" layoutX="407.0" layoutY="267.0" mnemonicParsing="false" onAction="#handleDeleteProfile" prefHeight="26.0" prefWidth="94.0" style="-fx-background-color: #2ECC71; -fx-text-fill: white;" text="Delete Profile">
          <font>
             <Font name="System Bold" size="13.0" />
          </font></Button>
@@ -67,25 +67,30 @@
           <RowConstraints maxHeight="49.0" minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
         </rowConstraints>
          <children>
-            <Label prefHeight="17.0" prefWidth="65.0" text="First Name" textFill="#20790c">
+            <Label prefHeight="17.0" prefWidth="65.0" text="First Name">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Label prefHeight="17.0" prefWidth="63.0" text="Last Name" textFill="#20790c" GridPane.rowIndex="1">
+            <Label prefHeight="17.0" prefWidth="63.0" text="Last Name" GridPane.rowIndex="1">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Label prefHeight="17.0" prefWidth="39.0" text="Email" textFill="#20790c" GridPane.rowIndex="2">
+            <Label prefHeight="17.0" prefWidth="39.0" text="Email" GridPane.rowIndex="2">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <Label fx:id="labFirstName" text="Label" textFill="#20790c" GridPane.columnIndex="1" />
-            <Label fx:id="labLastName" text="Label" textFill="#20790c" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label fx:id="labEmail" text="Label" textFill="#20790c" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label fx:id="labFirstName" text="Label" GridPane.columnIndex="1" />
+            <Label fx:id="labLastName" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label fx:id="labEmail" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="2" />
          </children>
       </GridPane>
+      <Button fx:id="btReturnLanding" layoutX="75.0" layoutY="267.0" mnemonicParsing="false" onAction="#handleReturnLanding" style="-fx-background-color: #2ECC71; -fx-text-fill: white;" text="Return To Landing Page" textFill="#e6ffe6">
+         <font>
+            <Font name="System Bold" size="13.0" />
+         </font>
+      </Button>
    </children>
 </AnchorPane>

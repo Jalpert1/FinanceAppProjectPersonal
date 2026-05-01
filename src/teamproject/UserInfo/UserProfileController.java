@@ -20,6 +20,7 @@ public class UserProfileController {
     @FXML private Label labEmail;
     @FXML private Button btEditProfile;
     @FXML private Button btDeleteProfile;
+    @FXML private Button btReturnLanding;
 
     private UserProfileRepository userRepository = new UserProfileRepository();
     private UserInfo currUser;
@@ -67,9 +68,39 @@ public class UserProfileController {
             ev.printStackTrace();
         }
     }
+    
+    @FXML
+    public void handleReturnLanding(ActionEvent e) {
+    	try {
+    		FXMLLoader loader = new FXMLLoader(getClass().getResource("/teamproject/Landing/LandingPage.fxml"));
+    		Parent editRoot = loader.load();
+    		Stage stage = (Stage) ((javafx.scene.Node) e.getSource()).getScene().getWindow();
+    		stage.setScene(new Scene(editRoot));
+    		stage.setTitle("Landing Controller");
+    		stage.show();
+    	} catch (Exception ev) {
+    		System.err.println("Failed to return to main landing page");
+    		ev.printStackTrace();
+    	}
+    }
 
     @FXML
     public void handleDeleteProfile(ActionEvent e) {
-        // Implementation logic for profile deletion
+        try {
+        	FXMLLoader loader = new FXMLLoader(getClass().getResource("DeleteProfile.fxml"));
+        	Parent editRoot = loader.load();
+        	
+        	
+        	DeleteProfileController deleteController = loader.getController();
+        	deleteController.initData(this.currUser); //pass the user data to be used by the deleteController
+        	
+        	Stage stage = (Stage) ((javafx.scene.Node) e.getSource()).getScene().getWindow();
+        	stage.setScene(new Scene(editRoot));
+        	stage.setTitle("Delete Profile");
+        	stage.show();   	
+        } catch (Exception ev) {
+        	System.err.println("Failed to open Delete Profile fxml");
+        	ev.printStackTrace();
+        }
     }
 }

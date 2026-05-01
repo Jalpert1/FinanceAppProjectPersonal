@@ -1,5 +1,6 @@
 package teamproject.UserInfo;
 
+
 import java.sql.*;
 import java.util.*;
 
@@ -76,6 +77,24 @@ public class UserProfileRepository {
 			return false;
 		}
 	}
+	
+	public boolean deleteUserbyUUID(UUID targetUuid) throws SQLException {
+		String sqldel = "DELETE FROM `User Information` WHERE UUID = ?";
+		
+		try (Connection dbconn = DatabaseConnection.getConnection();
+			PreparedStatement pstmt = dbconn.prepareStatement(sqldel))	 {
+			
+			pstmt.setString(1,  targetUuid.toString());
+			
+			int rowsAffected = pstmt.executeUpdate();
+			
+			return rowsAffected == 1;
+		}
+				
+		
+	}
+	
+	
 	
 	
 }
