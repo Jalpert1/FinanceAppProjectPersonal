@@ -15,7 +15,9 @@ public class LandingController {
 	    switchScene(event, "/teamproject/loan/Dashboard.fxml", "Loan Portfolio Dashboard");
 	}
 
-    @FXML private void goToBudget(ActionEvent event) { System.out.println("Budgeting Module..."); }
+    @FXML private void goToBudget(ActionEvent event) { 
+    	switchScene(event, "/teamproject/Budget/BudgetPage.fxml", "Budgeting Module");
+    }
     
     @FXML
     private void goToUserInfo(ActionEvent event) {
