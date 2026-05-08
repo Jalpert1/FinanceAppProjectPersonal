@@ -4,15 +4,33 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.login.TwoFactorController">
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #f9f9f9; -fx-background-radius: 15;" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.login.TwoFactorController">
     <children>
-        <Label text="Verification Required">
-            <font><Font name="System Bold" size="20.0" /></font>
+        <Label text="Two-Factor Verification" textFill="#2c3e50">
+            <font><Font name="System Bold" size="28.0" /></font>
         </Label>
-        <Label text="Check your email for a code (Demo: 999999)" />
-        <TextField fx:id="codeField" promptText="Enter code" maxWidth="200" />
-        <Button onAction="#handleVerify" text="Verify" maxWidth="200" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
-        <Label fx:id="errorLabel" textFill="RED" visible="false" />
+        
+        <Label text="A verification code was sent to your email." textFill="#7f8c8d">
+            <font><Font size="14.0" /></font>
+        </Label>
+        
+        <TextField fx:id="codeField" alignment="CENTER" maxWidth="300.0" prefHeight="45.0" promptText="Enter Code" style="-fx-border-color: #3498db; -fx-border-width: 2; -fx-background-radius: 8; -fx-border-radius: 8;">
+            <font><Font size="18.0" /></font>
+        </TextField>
+        
+        <Label fx:id="timerLabel" text="Code expires in: 60s" textFill="#34495e" />
+
+        <VBox spacing="12.0" alignment="CENTER">
+            <Button fx:id="verifyButton" onAction="#handleVerify" prefHeight="45.0" prefWidth="300.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Verify" />
+            
+            <Button fx:id="resendButton" onAction="#handleResend" prefHeight="45.0" prefWidth="300.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;" text="Resend Code" />
+        </VBox>
+        
+        <Label fx:id="errorLabel" textFill="#e74c3c" visible="false" />
+        
+        <Label text="Demo Note: Use 999999 to bypass" textFill="#bdc3c7">
+            <font><Font name="System Italic" size="11.0" /></font>
+        </Label>
     </children>
-    <padding><Insets bottom="40.0" left="40.0" right="40.0" top="40.0" /></padding>
+    <padding><Insets bottom="40.0" left="60.0" right="60.0" top="40.0" /></padding>
 </VBox>
