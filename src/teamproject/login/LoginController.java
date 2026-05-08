@@ -26,8 +26,11 @@ public class LoginController {
 
         UserAuthReg auth = new UserAuthReg();
         if (auth.authenticateUser(user, pass)) {
-            System.out.println("Logged in!");
-            switchScene("/teamproject/Landing/LandingPage.fxml");
+            if (user.equals("admin@demo.com")) {
+                switchScene("/teamproject/Landing/LandingPage.fxml");
+            } else {
+                switchScene("/teamproject/login/TwoFactor.fxml");
+            }
         } else {
             errorLabel.setText("Invalid credentials");
             errorLabel.setVisible(true);
@@ -43,21 +46,13 @@ public class LoginController {
     private void switchScene(String fxmlPath) {
         try {
             URL resource = getClass().getResource(fxmlPath);
-
-            if (resource == null) {
-                System.err.println("CRITICAL: Resource not found at " + fxmlPath);
-                return;
-            }
-
+            if (resource == null) return;
             Parent root = FXMLLoader.load(resource);
             Stage stage = (Stage) usernameField.getScene().getWindow();
-
             stage.getScene().setRoot(root);
             stage.sizeToScene();
             stage.centerOnScreen();
-
         } catch (IOException e) {
-            System.err.println("Error switching to " + fxmlPath);
             e.printStackTrace();
         }
     }

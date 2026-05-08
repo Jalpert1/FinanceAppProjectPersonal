@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="teamproject.login.TwoFactorController">
+    <children>
+        <Label text="Verification Required">
+            <font><Font name="System Bold" size="20.0" /></font>
+        </Label>
+        <Label text="Check your email for a code (Demo: 999999)" />
+        <TextField fx:id="codeField" promptText="Enter code" maxWidth="200" />
+        <Button onAction="#handleVerify" text="Verify" maxWidth="200" style="-fx-background-color: #27ae60; -fx-text-fill: white;" />
+        <Label fx:id="errorLabel" textFill="RED" visible="false" />
+    </children>
+    <padding><Insets bottom="40.0" left="40.0" right="40.0" top="40.0" /></padding>
+</VBox>

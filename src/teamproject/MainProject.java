@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 public class MainProject extends Application {
@@ -14,8 +15,11 @@ public class MainProject extends Application {
             
             Scene scene = new Scene(root);       
             primaryStage.setTitle("LoanTracker - Login");
-            primaryStage.setScene(scene);
             
+            Image icon = new Image(getClass().getResourceAsStream("/teamproject/bills.png"));
+            primaryStage.getIcons().add(icon);
+            
+            primaryStage.setScene(scene);
             primaryStage.show();
             
         } catch(Exception e) {
